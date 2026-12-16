@@ -699,7 +699,11 @@ impl cosmic::Application for AppModel {
         &mut self.core
     }
 
-    fn init(core: Core, flags: Self::Flags) -> (Self, Task<Self::Message>) {
+    fn init(mut core: Core, flags: Self::Flags) -> (Self, Task<Self::Message>) {
+        // libcosmic b3ce212 lays out and pads a nav slot whenever its own nav
+        // state is on, which is the default, even without a `nav_model`: an
+        // empty 16px gutter left of the content. This window has no nav.
+        core.nav_bar_set_toggled(false);
         let about = About::default()
             .name(fl!("app-title"))
             .icon(widget::icon::from_svg_bytes(APP_ICON))
@@ -837,6 +841,15 @@ impl cosmic::Application for AppModel {
         )
         .height(Length::Fill)
         .into()
+    }
+
+    /// Keeps libcosmic's nav state off (see `init`). A window created
+    /// condensed only switched off its condensed nav there, so widening it
+    /// would bring the gutter back.
+    fn on_window_resize(&mut self, _id: cosmic::iced::window::Id, _width: f32, _height: f32) {
+        if self.core.nav_bar_active() {
+            self.core.nav_bar_set_toggled(false);
+        }
     }
 
     fn update(&mut self, message: Self::Message) -> Task<Self::Message> {
