@@ -11,7 +11,7 @@
 use std::process::Child;
 use std::time::Duration;
 
-use cosmic::app::{Core, Task, context_drawer};
+use cosmic::app::{Core, Task};
 use cosmic::iced::{Alignment, Length, Subscription};
 use cosmic::prelude::*;
 use cosmic::widget::{self, about::About};
@@ -771,15 +771,11 @@ impl cosmic::Application for AppModel {
         Task::none()
     }
 
-    fn context_drawer(&self) -> Option<context_drawer::ContextDrawer<'_, Self::Message>> {
-        if !self.core.window.show_context {
-            return None;
-        }
-        Some(context_drawer::about(
-            &self.about,
-            |url| Message::Open(url.to_string()),
+    fn context_drawer(&self) -> widget::ContextDrawer<'_, Self::Message> {
+        widget::context_drawer(
+            widget::about(&self.about, |url| Message::Open(url.to_string())),
             Message::ToggleAbout,
-        ))
+        )
     }
 
     fn header_end(&self) -> Vec<Element<'_, Self::Message>> {
@@ -945,7 +941,7 @@ impl cosmic::Application for AppModel {
                 }
             }
             Message::ToggleAbout => {
-                self.core.window.show_context = !self.core.window.show_context;
+                self.core.toggle_show_context();
             }
             Message::Activated(request) => self.open(&request),
         }

@@ -6,6 +6,10 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Built on cosmic-pim 8.
+
 ## [0.2.7] - 2026-11-28
 
 ### Changed
