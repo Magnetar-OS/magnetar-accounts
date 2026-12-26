@@ -6,6 +6,11 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Built with Rust 1.101.0, now the minimum supported version (was 1.100.1).
+- Built on zbus 6.9, cosmic-pim 8.0.2 and cosmic-ext-widgets 1.3.5.
+
 ## [0.2.8] - 2026-12-22
 
 ### Changed
